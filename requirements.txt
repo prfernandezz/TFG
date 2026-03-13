@@ -1,0 +1,20 @@
+# ════════════════════════════════════════════════════════════════
+# TFG: Detección de riesgos coordinados de ciberseguridad y
+# desinformación en sistemas de misión multidominio
+# ════════════════════════════════════════════════════════════════
+# Dependencias del proyecto - Instalar con: pip install -r requirements.txt
+
+# --- Ontología y razonamiento semántico ---
+owlready2==0.46          # Modelado OWL 2 DL en Python
+rdflib==7.0.0            # Consultas SPARQL sobre grafos RDF
+
+# --- Análisis y clustering ---
+scikit-learn==1.5.1      # DBSCAN para clustering temporal
+numpy==1.26.4            # Operaciones numéricas (dependencia de sklearn)
+
+# --- Testing ---
+pytest==8.3.2            # Framework de tests unitarios
+pytest-cov==5.0.0        # Cobertura de tests
+
+# --- Utilidades ---
+rich==13.7.1             # Salida de consola formateada para analistas

@@ -1,0 +1,100 @@
+════════════════════════════════════════════════════════════════════════
+  INFORME DE ANÁLISIS DE AMENAZAS HÍBRIDAS
+════════════════════════════════════════════════════════════════════════
+  Escenario: SCEN-002
+  Misión:    Despliegue de Fuerzas NATO — Operación Escudo Báltico
+  Análisis:  2026-03-05T15:06:25.618643
+  Eventos:   14
+════════════════════════════════════════════════════════════════════════
+
+  1. RESUMEN EJECUTIVO
+  ────────────────────────────────────────
+  Estado de la misión: 🔴 CRITICAL
+  Threat score:        0.90/1.00
+  Ataque multidominio: SÍ
+  Pares coordinados:   29
+  Pares cross-dominio: 23
+  Dominios comprometidos: INFO_COGNITIVE, CYBER, PHYSICAL
+
+  2. RAZONAMIENTO DEL ESTADO DE MISIÓN
+  ────────────────────────────────────────
+  • Eventos HIGH/CRITICAL detectados: 14
+  • Dominios comprometidos: INFO_COGNITIVE, CYBER, PHYSICAL
+  • ALERTA: ≥2 dominios comprometidos dentro de la ventana de 4.0h
+  • Threat score: 0.901 = intensidad(1.00)×0.25 + dominios(1.00)×0.25 + coordinación(0.83)×0.20 + concentración(0.57)×0.15 + cobertura_activos(1.00)×0.15
+  • MISIÓN CRITICAL: ataque multidominio confirmado (threat score: 0.90)
+
+  3. EVENTOS POR NIVEL DE RIESGO (ESCALADO)
+  ────────────────────────────────────────
+
+  🔴 CRITICAL (14 eventos):
+    • Malware en red logística de despliegue (EVT-105) (coordinado con: EVT-108, EVT-109, EVT-110, EVT-114, EVT-107, EVT-106)
+    • Intento de intrusión en enlace SATCOM (EVT-108) (coordinado con: EVT-105, EVT-109, EVT-110, EVT-114, EVT-107)
+    • Deepfake del comandante NATO anunciando retirada (EVT-109) (coordinado con: EVT-105, EVT-108, EVT-106, EVT-107, EVT-111, EVT-110, EVT-112)
+    • Intrusión física en perímetro de base avanzada (EVT-113) (coordinado con: EVT-101, EVT-102, EVT-103, EVT-104)
+    • Sabotaje de puente en ruta del convoy (EVT-111) (coordinado con: EVT-110, EVT-109, EVT-114, EVT-112, EVT-106)
+    • Campaña de desinformación 'ocupación encubierta' (EVT-101) (coordinado con: EVT-113)
+    • Campaña medioambiental paralela (EVT-103) (coordinado con: EVT-113)
+    • Protesta violenta ante base avanzada (EVT-112) (coordinado con: EVT-114, EVT-110, EVT-109, EVT-111)
+    • Phishing dirigido a oficiales de comunicaciones (EVT-107) [↑ escalado desde HIGH] (coordinado con: EVT-109, EVT-110, EVT-114, EVT-105, EVT-108)
+    • Fake news: 'soldados NATO disparan a civiles' (EVT-110) [↑ escalado desde HIGH] (coordinado con: EVT-106, EVT-105, EVT-108, EVT-111, EVT-112, EVT-109, EVT-107)
+    • DDoS contra sistema de Mando y Control (EVT-106) [↑ escalado desde HIGH] (coordinado con: EVT-110, EVT-109, EVT-114, EVT-111, EVT-105)
+    • Influencers locales amplifican narrativa de ocupación (EVT-104) [↑ escalado desde HIGH] (coordinado con: EVT-113)
+    • Amplificación por red de bots coordinada (EVT-102) [↑ escalado desde HIGH] (coordinado con: EVT-113)
+    • Segunda oleada de bots amplificando imágenes del sabotaje (EVT-114) [↑ escalado desde HIGH] (coordinado con: EVT-112, EVT-111, EVT-106, EVT-105, EVT-107, EVT-108)
+
+  4. COORDINACIONES DETECTADAS
+  ────────────────────────────────────────
+  • COORDINACIÓN: "Malware en red logística de despliegue" ↔ "Intento de intrusión en enlace SATCOM" | Razones: proximidad temporal (0 min) | Score: 1.00
+  • COORDINACIÓN [CROSS-DOMAIN]: "DDoS contra sistema de Mando y Control" ↔ "Fake news: 'soldados NATO disparan a civiles'" | Razones: proximidad temporal (15 min), cross-dominio simultáneo | Score: 0.97
+  • COORDINACIÓN [CROSS-DOMAIN]: "Malware en red logística de despliegue" ↔ "Deepfake del comandante NATO anunciando retirada" | Razones: proximidad temporal (30 min), patrón cross-dominio: CIBER → INFO | Score: 0.94
+  • COORDINACIÓN [CROSS-DOMAIN]: "Intento de intrusión en enlace SATCOM" ↔ "Deepfake del comandante NATO anunciando retirada" | Razones: proximidad temporal (30 min), patrón cross-dominio: CIBER → INFO | Score: 0.94
+  • COORDINACIÓN [CROSS-DOMAIN]: "DDoS contra sistema de Mando y Control" ↔ "Deepfake del comandante NATO anunciando retirada" | Razones: proximidad temporal (45 min), cross-dominio simultáneo | Score: 0.91
+  • COORDINACIÓN [CROSS-DOMAIN]: "Malware en red logística de despliegue" ↔ "Fake news: 'soldados NATO disparan a civiles'" | Razones: proximidad temporal (60 min), patrón cross-dominio: CIBER → INFO | Score: 0.88
+  • COORDINACIÓN [CROSS-DOMAIN]: "Intento de intrusión en enlace SATCOM" ↔ "Fake news: 'soldados NATO disparan a civiles'" | Razones: proximidad temporal (60 min), patrón cross-dominio: CIBER → INFO | Score: 0.88
+  • COORDINACIÓN [CROSS-DOMAIN]: "Fake news: 'soldados NATO disparan a civiles'" ↔ "Sabotaje de puente en ruta del convoy" | Razones: proximidad temporal (60 min), patrón cross-dominio: INFO → CIBER | Score: 0.88
+  • COORDINACIÓN [CROSS-DOMAIN]: "Protesta violenta ante base avanzada" ↔ "Segunda oleada de bots amplificando imágenes del sabotaje" | Razones: proximidad temporal (60 min), cross-dominio simultáneo | Score: 0.88
+  • COORDINACIÓN [CROSS-DOMAIN]: "Phishing dirigido a oficiales de comunicaciones" ↔ "Deepfake del comandante NATO anunciando retirada" | Razones: patrón cross-dominio: CIBER → INFO | Score: 0.84
+  • COORDINACIÓN [CROSS-DOMAIN]: "Deepfake del comandante NATO anunciando retirada" ↔ "Sabotaje de puente en ruta del convoy" | Razones: patrón cross-dominio: INFO → CIBER | Score: 0.81
+  • COORDINACIÓN [CROSS-DOMAIN]: "Fake news: 'soldados NATO disparan a civiles'" ↔ "Protesta violenta ante base avanzada" | Razones: patrón cross-dominio: INFO → CIBER | Score: 0.81
+  • COORDINACIÓN: "Deepfake del comandante NATO anunciando retirada" ↔ "Fake news: 'soldados NATO disparan a civiles'" | Razones: proximidad temporal (30 min) | Score: 0.80
+  • COORDINACIÓN [CROSS-DOMAIN]: "Phishing dirigido a oficiales de comunicaciones" ↔ "Fake news: 'soldados NATO disparan a civiles'" | Razones: patrón cross-dominio: CIBER → INFO | Score: 0.78
+  • COORDINACIÓN [CROSS-DOMAIN]: "Deepfake del comandante NATO anunciando retirada" ↔ "Protesta violenta ante base avanzada" | Razones: patrón cross-dominio: INFO → CIBER | Score: 0.75
+  • COORDINACIÓN [CROSS-DOMAIN]: "Sabotaje de puente en ruta del convoy" ↔ "Segunda oleada de bots amplificando imágenes del sabotaje" | Razones: patrón cross-dominio: CIBER → INFO | Score: 0.75
+  • COORDINACIÓN [CROSS-DOMAIN]: "Campaña de desinformación 'ocupación encubierta'" ↔ "Intrusión física en perímetro de base avanzada" | Razones: patrón cross-dominio: INFO → CIBER | Score: 0.75
+  • COORDINACIÓN [CROSS-DOMAIN]: "Amplificación por red de bots coordinada" ↔ "Intrusión física en perímetro de base avanzada" | Razones: patrón cross-dominio: INFO → CIBER | Score: 0.75
+  • COORDINACIÓN [CROSS-DOMAIN]: "Campaña medioambiental paralela" ↔ "Intrusión física en perímetro de base avanzada" | Razones: patrón cross-dominio: INFO → CIBER | Score: 0.75
+  • COORDINACIÓN [CROSS-DOMAIN]: "Influencers locales amplifican narrativa de ocupación" ↔ "Intrusión física en perímetro de base avanzada" | Razones: patrón cross-dominio: INFO → CIBER | Score: 0.75
+  • COORDINACIÓN [CROSS-DOMAIN]: "DDoS contra sistema de Mando y Control" ↔ "Segunda oleada de bots amplificando imágenes del sabotaje" | Razones: patrón cross-dominio: CIBER → INFO | Score: 0.66
+  • COORDINACIÓN: "Sabotaje de puente en ruta del convoy" ↔ "Protesta violenta ante base avanzada" | Razones: proximidad temporal (30 min) | Score: 0.65
+  • COORDINACIÓN [CROSS-DOMAIN]: "Malware en red logística de despliegue" ↔ "Segunda oleada de bots amplificando imágenes del sabotaje" | Razones: patrón cross-dominio: CIBER → INFO | Score: 0.50
+  • COORDINACIÓN [CROSS-DOMAIN]: "Phishing dirigido a oficiales de comunicaciones" ↔ "Segunda oleada de bots amplificando imágenes del sabotaje" | Razones: patrón cross-dominio: CIBER → INFO | Score: 0.50
+  • COORDINACIÓN [CROSS-DOMAIN]: "Intento de intrusión en enlace SATCOM" ↔ "Segunda oleada de bots amplificando imágenes del sabotaje" | Razones: patrón cross-dominio: CIBER → INFO | Score: 0.50
+  • COORDINACIÓN: "Malware en red logística de despliegue" ↔ "Phishing dirigido a oficiales de comunicaciones" | Razones: proximidad temporal (45 min) | Score: 0.40
+  • COORDINACIÓN [CROSS-DOMAIN]: "DDoS contra sistema de Mando y Control" ↔ "Sabotaje de puente en ruta del convoy" | Razones: proximidad temporal (45 min) | Score: 0.40
+  • COORDINACIÓN: "Phishing dirigido a oficiales de comunicaciones" ↔ "Intento de intrusión en enlace SATCOM" | Razones: proximidad temporal (45 min) | Score: 0.40
+  • COORDINACIÓN: "Malware en red logística de despliegue" ↔ "DDoS contra sistema de Mando y Control" | Razones: proximidad temporal (60 min) | Score: 0.15
+
+  5. CLUSTERS TEMPORALES (CADENAS DE ATAQUE)
+  ────────────────────────────────────────
+  • Cluster 0: 9 eventos, span=2729 min (2025-09-08T02:30:00 — 2025-09-09T23:59:00)
+      - Malware en red logística de despliegue (EVT-105) [2025-09-08T02:30:00]
+      - DDoS contra sistema de Mando y Control (EVT-106) [2025-09-08T03:00:00]
+      - Phishing dirigido a oficiales de comunicaciones (EVT-107) [2025-09-08T03:15:00]
+      - Intento de intrusión en enlace SATCOM (EVT-108) [2025-09-08T04:00:00]
+      - Deepfake del comandante NATO anunciando retirada (EVT-109) [2025-09-08T04:30:00]
+      - Fake news: 'soldados NATO disparan a civiles' (EVT-110) [2025-09-08T05:00:00]
+      - Sabotaje de puente en ruta del convoy (EVT-111) [2025-09-08T06:00:00]
+      - Protesta violenta ante base avanzada (EVT-112) [2025-09-08T06:30:00]
+      - Segunda oleada de bots amplificando imágenes del sabotaje (EVT-114) [2025-09-08T08:00:00]
+
+  6. INTELIGENCIA ANTICIPATIVA
+  ────────────────────────────────────────
+  ⚠️ [HIGH] Ventana de vulnerabilidad estimada: 2025-09-09T02:00:00 — 2025-09-10T02:00:00
+    Razón: Se han detectado 29 pares coordinados. Patrón cross-dominio activo. Es probable que la actividad adversaria se intensifique en las próximas 24.0h.
+  ⚠️ [HIGH] Misión en estado CRITICAL — alta probabilidad de intensificación de la ofensiva
+    Razón: La misión ha alcanzado estado CRITICAL con ataque multidominio confirmado. La doctrina indica que el adversario intentará explotar la ventana de confusión con acciones adicionales.
+
+════════════════════════════════════════════════════════════════════════
+  FIN DEL INFORME
+════════════════════════════════════════════════════════════════════════

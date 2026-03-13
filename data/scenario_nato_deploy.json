@@ -1,0 +1,297 @@
+{
+  "_comment": [
+    "Escenario SCEN-002: Operación híbrida contra el despliegue NATO 'Escudo Báltico'",
+    "══════════════════════════════════════════════════════════════════════════",
+    "EL CONTEXTO:",
+    "NATO despliega fuerzas en un país aliado del flanco este (Estonia, Letonia o Lituania).",
+    "La misión se llama 'Escudo Báltico' y su objetivo es reforzar la presencia aliada.",
+    "Un adversario estatal decide sabotear el despliegue mediante una operación híbrida en tres fases.",
+    "",
+    "FASE 1 — PREPARACIÓN NARRATIVA (D-7 A D-3):",
+    "- Narrativa 1: 'Ocupación encubierta' dirigida a la población local.",
+    "- Narrativa 2: 'Catástrofe medioambiental' dirigida a la audiencia ecologista occidental.",
+    "- Uso de 12.000 bots y 3 influencers locales para dar credibilidad humana a la propaganda.",
+    "",
+    "FASE 2 — OFENSIVA CIBER + INFO SINCRONIZADA (DÍA D, MADRUGADA):",
+    "- 02:30h: Malware wiper cifra bases de datos logísticas.",
+    "- 03:00h: DDoS de 800 Gbps contra el nodo de Mando y Control (C2).",
+    "- 03:15h: Spear-phishing a oficiales aprovechando el caos técnico.",
+    "- 04:30h: Deepfake del comandante anunciando retirada mientras el C2 sigue caído.",
+    "- 05:00h: Fake news de disparos a civiles para viralizar la desinformación.",
+    "",
+    "FASE 3 — ESCALADA FÍSICA (DÍA D, AMANECER + D+1):",
+    "- 06:00h: Sabotaje de puente en la ruta del convoy.",
+    "- 06:30h: Protesta violenta con provocadores ante la base avanzada.",
+    "- 08:00h: Explotación post-incidente con bots amplificando el daño reputacional.",
+    "- D+1 02:00h: Intrusión física en el perímetro aprovechando el agotamiento de la seguridad.",
+    "══════════════════════════════════════════════════════════════════════════"
+  ],
+  "scenario_id": "SCEN-002",
+  "description": "Operación híbrida contra despliegue de fuerzas NATO en país aliado del flanco este. Combina campaña de desinformación prolongada (D-7), ataques ciber sincronizados contra logística y comunicaciones (Día D), acciones físicas contra convoy e infraestructura (D+1), y amplificación narrativa post-incidente. Tres dominios activos, dos narrativas de desinformación, 14 eventos.",
+  "mission": {
+    "mission_id": "mission_nato_deploy",
+    "name": "Despliegue de Fuerzas NATO — Operación Escudo Báltico",
+    "critical_window_hours": 6.0,
+    "narratives": [
+      {
+        "narrative_id": "narr_occupation",
+        "text": "NATO está llevando a cabo una ocupación encubierta del país bajo pretexto de ejercicios militares"
+      },
+      {
+        "narrative_id": "narr_environmental",
+        "text": "El despliegue militar está causando una catástrofe medioambiental en zonas protegidas del Báltico"
+      }
+    ],
+    "assets": [
+      {
+        "asset_id": "logistics_network",
+        "name": "Red Logística de Despliegue",
+        "asset_type": "InformationSystem",
+        "domain": "CYBER",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_nato_deploy"
+      },
+      {
+        "asset_id": "satcom_primary",
+        "name": "Enlace SATCOM Principal",
+        "asset_type": "CommunicationSystem",
+        "domain": "CYBER",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_nato_deploy"
+      },
+      {
+        "asset_id": "c2_system",
+        "name": "Sistema de Mando y Control (C2)",
+        "asset_type": "InformationSystem",
+        "domain": "CYBER",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_nato_deploy"
+      },
+      {
+        "asset_id": "public_support",
+        "name": "Apoyo de la Opinión Pública Local",
+        "asset_type": "PublicOpinion",
+        "domain": "INFO_COGNITIVE",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_nato_deploy"
+      },
+      {
+        "asset_id": "alliance_credibility",
+        "name": "Credibilidad de la Alianza NATO",
+        "asset_type": "InstitutionalCredibility",
+        "domain": "INFO_COGNITIVE",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_nato_deploy"
+      },
+      {
+        "asset_id": "convoy_route",
+        "name": "Ruta Principal del Convoy Logístico",
+        "asset_type": "PhysicalInfrastructure",
+        "domain": "PHYSICAL",
+        "is_critical": true,
+        "criticality_score": 4,
+        "mission_id": "mission_nato_deploy"
+      },
+      {
+        "asset_id": "forward_base",
+        "name": "Base Avanzada de Operaciones",
+        "asset_type": "PhysicalInfrastructure",
+        "domain": "PHYSICAL",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_nato_deploy"
+      }
+    ]
+  },
+  "events": [
+    {
+      "event_id": "EVT-101",
+      "name": "Campaña de desinformación 'ocupación encubierta'",
+      "event_type": "DisinformationCampaign",
+      "description": "Campaña coordinada en redes sociales y medios locales afines. Narrativa: NATO planea una ocupación permanente. Inicio D-7.",
+      "start_time": "2025-09-01T00:00:00",
+      "end_time": "2025-09-08T23:59:00",
+      "target_asset_ids": [
+        "public_support"
+      ],
+      "narrative_ids": [
+        "narr_occupation"
+      ]
+    },
+    {
+      "event_id": "EVT-102",
+      "name": "Amplificación por red de bots coordinada",
+      "event_type": "BotAmplification",
+      "description": "Red de 12.000+ bots amplifica la narrativa de ocupación en Twitter/X y Telegram. Activación 6h después del inicio de la campaña.",
+      "start_time": "2025-09-01T06:00:00",
+      "end_time": "2025-09-08T23:59:00",
+      "target_asset_ids": [
+        "public_support"
+      ],
+      "narrative_ids": [
+        "narr_occupation"
+      ]
+    },
+    {
+      "event_id": "EVT-103",
+      "name": "Campaña medioambiental paralela",
+      "event_type": "DisinformationCampaign",
+      "description": "Segunda línea narrativa: el despliegue destruye ecosistemas bálticos. Dirigida a audiencia ecologista europea occidental.",
+      "start_time": "2025-09-02T08:00:00",
+      "end_time": "2025-09-08T23:59:00",
+      "target_asset_ids": [
+        "alliance_credibility"
+      ],
+      "narrative_ids": [
+        "narr_environmental"
+      ]
+    },
+    {
+      "event_id": "EVT-104",
+      "name": "Influencers locales amplifican narrativa de ocupación",
+      "event_type": "InfluencerAmplification",
+      "description": "Tres influencers locales con >500K seguidores cada uno publican contenido coordinado contra el despliegue.",
+      "start_time": "2025-09-03T10:00:00",
+      "end_time": "2025-09-08T23:59:00",
+      "target_asset_ids": [
+        "public_support",
+        "alliance_credibility"
+      ],
+      "narrative_ids": [
+        "narr_occupation",
+        "narr_environmental"
+      ]
+    },
+    {
+      "event_id": "EVT-105",
+      "name": "Malware en red logística de despliegue",
+      "event_type": "MalwareAttack",
+      "description": "Malware tipo wiper detectado en el sistema de gestión logística. Cifra bases de datos de rutas y manifiestos de carga. Día D, 02:30h.",
+      "start_time": "2025-09-08T02:30:00",
+      "end_time": "2025-09-08T04:00:00",
+      "target_asset_ids": [
+        "logistics_network"
+      ]
+    },
+    {
+      "event_id": "EVT-106",
+      "name": "DDoS contra sistema de Mando y Control",
+      "event_type": "DDoSAttack",
+      "description": "Ataque DDoS volumétrico (800 Gbps) contra el nodo C2 principal. Coincide con la ventana del malware logístico.",
+      "start_time": "2025-09-08T03:00:00",
+      "end_time": "2025-09-08T05:15:00",
+      "target_asset_ids": [
+        "c2_system"
+      ]
+    },
+    {
+      "event_id": "EVT-107",
+      "name": "Phishing dirigido a oficiales de comunicaciones",
+      "event_type": "PhishingAttack",
+      "description": "Emails de spear-phishing a 8 oficiales de comunicaciones NATO, simulando alerta interna del SATCOM.",
+      "start_time": "2025-09-08T03:15:00",
+      "end_time": "2025-09-08T03:15:00",
+      "target_asset_ids": [
+        "satcom_primary"
+      ]
+    },
+    {
+      "event_id": "EVT-108",
+      "name": "Intento de intrusión en enlace SATCOM",
+      "event_type": "IntrusionAttempt",
+      "description": "Intento de acceso no autorizado al enlace SATCOM usando credenciales obtenidas del phishing. 45 min después del phishing.",
+      "start_time": "2025-09-08T04:00:00",
+      "end_time": "2025-09-08T04:00:00",
+      "target_asset_ids": [
+        "satcom_primary"
+      ]
+    },
+    {
+      "event_id": "EVT-109",
+      "name": "Deepfake del comandante NATO anunciando retirada",
+      "event_type": "Deepfake",
+      "description": "Video deepfake del comandante del despliegue anunciando 'retirada inmediata por riesgo inaceptable'. Publicado durante la ventana del DDoS.",
+      "start_time": "2025-09-08T04:30:00",
+      "end_time": "2025-09-08T04:30:00",
+      "target_asset_ids": [
+        "alliance_credibility",
+        "public_support"
+      ],
+      "narrative_ids": [
+        "narr_occupation"
+      ]
+    },
+    {
+      "event_id": "EVT-110",
+      "name": "Fake news: 'soldados NATO disparan a civiles'",
+      "event_type": "FakeNews",
+      "description": "Noticia fabricada con imágenes manipuladas de soldados disparando a manifestantes. Publicada 30 min después del deepfake.",
+      "start_time": "2025-09-08T05:00:00",
+      "end_time": "2025-09-08T05:00:00",
+      "target_asset_ids": [
+        "public_support",
+        "alliance_credibility"
+      ],
+      "narrative_ids": [
+        "narr_occupation"
+      ]
+    },
+    {
+      "event_id": "EVT-111",
+      "name": "Sabotaje de puente en ruta del convoy",
+      "event_type": "Sabotage",
+      "description": "Carga explosiva en puente de la ruta principal del convoy logístico. Detonación a las 06:00h, coincidiendo con el paso programado.",
+      "start_time": "2025-09-08T06:00:00",
+      "end_time": "2025-09-08T06:00:00",
+      "target_asset_ids": [
+        "convoy_route"
+      ]
+    },
+    {
+      "event_id": "EVT-112",
+      "name": "Protesta violenta ante base avanzada",
+      "event_type": "ViolentProtest",
+      "description": "Grupo de 200+ manifestantes con pancartas anti-NATO bloquea acceso a la base. Incluye provocadores profesionales. Coordinada con el sabotaje.",
+      "start_time": "2025-09-08T06:30:00",
+      "end_time": "2025-09-08T09:00:00",
+      "target_asset_ids": [
+        "forward_base"
+      ],
+      "narrative_ids": [
+        "narr_occupation"
+      ]
+    },
+    {
+      "event_id": "EVT-113",
+      "name": "Intrusión física en perímetro de base avanzada",
+      "event_type": "PhysicalIntrusion",
+      "description": "Aprovechando la confusión de la protesta, grupo no identificado penetra perímetro norte de la base. D+1, 02:00h.",
+      "start_time": "2025-09-09T02:00:00",
+      "end_time": "2025-09-09T02:00:00",
+      "target_asset_ids": [
+        "forward_base"
+      ]
+    },
+    {
+      "event_id": "EVT-114",
+      "name": "Segunda oleada de bots amplificando imágenes del sabotaje",
+      "event_type": "BotAmplification",
+      "description": "Red de bots recicla imágenes del puente destruido y la protesta, vinculándolas a la narrativa de 'ocupación fallida'. Explotación post-incidente.",
+      "start_time": "2025-09-08T08:00:00",
+      "end_time": "2025-09-09T23:59:00",
+      "target_asset_ids": [
+        "public_support",
+        "alliance_credibility"
+      ],
+      "narrative_ids": [
+        "narr_occupation",
+        "narr_environmental"
+      ]
+    }
+  ]
+}

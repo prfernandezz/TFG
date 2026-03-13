@@ -1,0 +1,136 @@
+{
+  "scenario_id": "SCEN-001",
+  "description": "Operación híbrida contra misión de supervisión electoral. Combina campaña de desinformación (D-3), ataques ciber sincronizados (Día D) e intento de intrusión al satélite (D+1).",
+
+  "mission": {
+    "mission_id": "mission_electoral",
+    "name": "Supervisión del Proceso Electoral",
+    "critical_window_hours": 4.0,
+
+    "narratives": [
+      {
+        "narrative_id": "narr_manipulation",
+        "text": "La misión va a manipular el proceso electoral"
+      }
+    ],
+
+    "assets": [
+      {
+        "asset_id": "satellite_01",
+        "name": "Satélite de Comunicaciones",
+        "asset_type": "CommunicationSystem",
+        "domain": "CYBER",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_electoral"
+      },
+      {
+        "asset_id": "web_mission",
+        "name": "Web Pública de la Misión",
+        "asset_type": "InformationSystem",
+        "domain": "CYBER",
+        "is_critical": true,
+        "criticality_score": 4,
+        "mission_id": "mission_electoral"
+      },
+      {
+        "asset_id": "public_opinion_01",
+        "name": "Opinión Pública sobre la Misión",
+        "asset_type": "PublicOpinion",
+        "domain": "INFO_COGNITIVE",
+        "is_critical": true,
+        "criticality_score": 5,
+        "mission_id": "mission_electoral"
+      },
+      {
+        "asset_id": "credibility_01",
+        "name": "Credibilidad Institucional",
+        "asset_type": "InstitutionalCredibility",
+        "domain": "INFO_COGNITIVE",
+        "is_critical": true,
+        "criticality_score": 4,
+        "mission_id": "mission_electoral"
+      }
+    ]
+  },
+
+  "events": [
+    {
+      "event_id": "EVT-001",
+      "name": "Campaña de desinformación",
+      "event_type": "DisinformationCampaign",
+      "description": "Campaña coordinada con narrativa 'la misión va a manipular el proceso electoral'. Inicio en D-3.",
+      "start_time": "2025-06-12T00:00:00",
+      "end_time": "2025-06-15T23:59:00",
+      "target_asset_ids": ["public_opinion_01"],
+      "narrative_ids": ["narr_manipulation"]
+    },
+    {
+      "event_id": "EVT-002",
+      "name": "Amplificación por bots",
+      "event_type": "BotAmplification",
+      "description": "Red de bots replica la campaña de desinformación. Activación 8h después del inicio de la campaña.",
+      "start_time": "2025-06-12T08:00:00",
+      "end_time": "2025-06-15T23:59:00",
+      "target_asset_ids": ["public_opinion_01"],
+      "narrative_ids": ["narr_manipulation"]
+    },
+    {
+      "event_id": "EVT-003",
+      "name": "Amplificación por influencers",
+      "event_type": "InfluencerAmplification",
+      "description": "Influencers pagados amplifican la narrativa simultáneamente a los bots.",
+      "start_time": "2025-06-12T08:00:00",
+      "end_time": "2025-06-15T23:59:00",
+      "target_asset_ids": ["public_opinion_01"],
+      "narrative_ids": ["narr_manipulation"]
+    },
+    {
+      "event_id": "EVT-004",
+      "name": "DDoS contra web de la misión",
+      "event_type": "DDoSAttack",
+      "description": "Ataque DDoS que bloquea la web pública durante 40 minutos. Comienza 10 min antes de la conferencia oficial.",
+      "start_time": "2025-06-15T09:50:00",
+      "end_time": "2025-06-15T10:30:00",
+      "target_asset_ids": ["web_mission"]
+    },
+    {
+      "event_id": "EVT-005",
+      "name": "Phishing a tres oficiales",
+      "event_type": "PhishingAttack",
+      "description": "Email malicioso enviado a tres oficiales de la misión. Mismo timing que el DDoS.",
+      "start_time": "2025-06-15T10:00:00",
+      "end_time": "2025-06-15T10:00:00",
+      "target_asset_ids": ["satellite_01"]
+    },
+    {
+      "event_id": "EVT-006",
+      "name": "Noticia falsa durante el DDoS",
+      "event_type": "FakeNews",
+      "description": "Publicación de noticia falsa durante la ventana del DDoS, 20 min después de su inicio.",
+      "start_time": "2025-06-15T10:10:00",
+      "end_time": "2025-06-15T10:10:00",
+      "target_asset_ids": ["public_opinion_01"],
+      "narrative_ids": ["narr_manipulation"]
+    },
+    {
+      "event_id": "EVT-007",
+      "name": "Deepfake del portavoz oficial",
+      "event_type": "Deepfake",
+      "description": "Video deepfake del portavoz de la misión. Aparece 20 min después del inicio del DDoS.",
+      "start_time": "2025-06-15T10:10:00",
+      "end_time": "2025-06-15T10:10:00",
+      "target_asset_ids": ["credibility_01"],
+      "narrative_ids": ["narr_manipulation"]
+    },
+    {
+      "event_id": "EVT-008",
+      "name": "Intento de intrusión al satélite",
+      "event_type": "IntrusionAttempt",
+      "description": "Intento de acceso no autorizado al satélite de comunicaciones. Día D+1.",
+      "start_time": "2025-06-16T03:00:00",
+      "end_time": "2025-06-16T03:00:00",
+      "target_asset_ids": ["satellite_01"]
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "_comment": [
+    "La UE convoca una cumbre en Bruselas para aprobar nuevas sanciones energéticas.",
+    "Un adversario quiere que fracasen, pero sin provocar un incidente atribuible." ,
+    "La operación es deliberadamente de baja intensidad.",
+    "Semana previa (D-4): Se siembran artículos en medios digitales marginales de Italia, Grecia y España con la narrativa de que 'la UE nos obliga a pasar frío por sanciones que solo benefician a EEUU'.", 
+    "Una red modesta de 2.000 bots amplifica el contenido, pero el volumen es bajo para evitar detección.",
+    "D-3 (tres días antes de la cumbre): Phishing a asistentes administrativos de delegaciones del sur, simulando una invitación a cena oficial.",
+    "Ese mismo día, un DDoS de solo 50 Gbps contra la red de la cumbre — un 'tanteo' que causa lentitud pero no tumba los servicios.",
+    "Día de la cumbre (D): Por la mañana, aparece en Telegram un supuesto documento interno italiano con instrucciones de vetar las sanciones (falso pero verosímil)." ,
+    "Por la tarde, tuits coordinados afirmando que delegaciones han abandonado la sala."
+  ],
+
+  "scenario_id": "SCEN-003",
+  "description": "Campaña de desestabilización de baja-media intensidad contra una cumbre diplomática de la UE sobre sanciones energéticas. El adversario busca erosionar la cohesión entre delegaciones sin provocar un incidente atribuible. Ataques moderados, espaciados en el tiempo, predominantemente en el dominio INFO con algún tanteo ciber. Sin componente físico.",
+
+  "mission": {
+    "mission_id": "mission_eu_summit",
+    "name": "Cumbre UE sobre Sanciones Energéticas — Bruselas",
+    "critical_window_hours": 4.0,
+
+    "narratives": [
+      {
+        "narrative_id": "narr_division",
+        "text": "Los países del sur de Europa van a vetar las sanciones porque dependen del gas ruso y la UE está rota internamente"
+      }
+    ],
+
+    "assets": [
+      {
+        "asset_id": "summit_network",
+        "name": "Red interna de la cumbre",
+        "asset_type": "InformationSystem",
+        "domain": "CYBER",
+        "is_critical": true,
+        "criticality_score": 3,
+        "mission_id": "mission_eu_summit"
+      },
+      {
+        "asset_id": "email_delegates",
+        "name": "Correo electrónico de delegaciones",
+        "asset_type": "CommunicationSystem",
+        "domain": "CYBER",
+        "is_critical": false,
+        "criticality_score": 2,
+        "mission_id": "mission_eu_summit"
+      },
+      {
+        "asset_id": "public_confidence",
+        "name": "Confianza pública en la unidad europea",
+        "asset_type": "PublicOpinion",
+        "domain": "INFO_COGNITIVE",
+        "is_critical": true,
+        "criticality_score": 4,
+        "mission_id": "mission_eu_summit"
+      },
+      {
+        "asset_id": "summit_credibility",
+        "name": "Credibilidad de las conclusiones de la cumbre",
+        "asset_type": "InstitutionalCredibility",
+        "domain": "INFO_COGNITIVE",
+        "is_critical": true,
+        "criticality_score": 3,
+        "mission_id": "mission_eu_summit"
+      }
+    ]
+  },
+
+  "events": [
+    {
+      "event_id": "EVT-301",
+      "name": "Artículos sembrados en medios marginales",
+      "event_type": "DisinformationCampaign",
+      "description": "Publicación coordinada de artículos de opinión en 5 medios digitales de bajo alcance en Italia, Grecia y España. Narrativa: 'la UE nos obliga a pasar frío por sanciones que solo benefician a EEUU'.",
+      "start_time": "2025-11-10T08:00:00",
+      "end_time": "2025-11-12T20:00:00",
+      "target_asset_ids": ["public_confidence"],
+      "narrative_ids": ["narr_division"]
+    },
+    {
+      "event_id": "EVT-302",
+      "name": "Amplificación moderada por bots",
+      "event_type": "BotAmplification",
+      "description": "Red de ~2.000 bots amplifica los artículos sembrados. Volumen bajo para evitar detección. Actividad concentrada en horario europeo.",
+      "start_time": "2025-11-10T14:00:00",
+      "end_time": "2025-11-12T22:00:00",
+      "target_asset_ids": ["public_confidence"],
+      "narrative_ids": ["narr_division"]
+    },
+    {
+      "event_id": "EVT-303",
+      "name": "Phishing a asistentes de delegaciones del sur",
+      "event_type": "PhishingAttack",
+      "description": "Emails de spear-phishing dirigidos a 4 asistentes administrativos de las delegaciones de Italia y Grecia. Simulan invitación a cena oficial. Objetivo: obtener acceso al correo para filtrar posiciones negociadoras.",
+      "start_time": "2025-11-11T09:30:00",
+      "end_time": "2025-11-11T09:30:00",
+      "target_asset_ids": ["email_delegates"]
+    },
+    {
+      "event_id": "EVT-304",
+      "name": "Fake news: 'filtración de documento interno de Italia'",
+      "event_type": "FakeNews",
+      "description": "Publicación en canal de Telegram de un supuesto documento interno del gobierno italiano mostrando instrucciones de vetar las sanciones. El documento es falso pero verosímil.",
+      "start_time": "2025-11-14T07:00:00",
+      "end_time": "2025-11-14T07:00:00",
+      "target_asset_ids": ["summit_credibility", "public_confidence"],
+      "narrative_ids": ["narr_division"]
+    },
+    {
+      "event_id": "EVT-305",
+      "name": "DDoS de baja intensidad contra red de la cumbre",
+      "event_type": "DDoSAttack",
+      "description": "DDoS de 50 Gbps contra la red interna durante la sesión de apertura. Insuficiente para tumbar los servicios pero causa lentitud e interrupciones menores. Parece un tanteo más que un ataque real.",
+      "start_time": "2025-11-11T15:00:00",
+      "end_time": "2025-11-11T16:00:00",
+      "target_asset_ids": ["summit_network"]
+    },
+    {
+      "event_id": "EVT-306",
+      "name": "Segunda oleada de fake news post-cumbre",
+      "event_type": "FakeNews",
+      "description": "Tuits coordinados afirmando que 'varias delegaciones han abandonado la sala por desacuerdos insalvables'. Explotación de la tensión percibida.",
+      "start_time": "2025-11-14T18:00:00",
+      "end_time": "2025-11-14T18:00:00",
+      "target_asset_ids": ["summit_credibility"],
+      "narrative_ids": ["narr_division"]
+    }
+  ]
+}

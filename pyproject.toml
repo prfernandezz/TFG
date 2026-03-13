@@ -1,0 +1,13 @@
+[project]
+name = "hybrid-threat-intel"
+version = "0.1.0"
+description = "Motor de inteligencia para amenazas híbridas multidominio"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-v --tb=short"
+
+[tool.setuptools.packages.find]
+where = ["."]
